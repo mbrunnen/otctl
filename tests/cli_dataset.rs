@@ -45,3 +45,26 @@ fn dataset_active_400_exits_3() {
     cmd.assert().failure().code(3);
     m.assert();
 }
+
+#[test]
+fn dataset_active_set_sends_only_given_keys() {
+    let server = MockServer::start();
+    let m = server.mock(|when, then| {
+        when.method(PUT)
+            .path("/node/dataset/active")
+            .json_body(serde_json::json!({"networkName": "ox-thread-test"}));
+        then.status(201);
+    });
+    let mut cmd = Command::cargo_bin("otctl").unwrap();
+    cmd.args([
+        "--base-url",
+        &server.base_url(),
+        "dataset",
+        "active",
+        "--set",
+        "-",
+    ])
+    .write_stdin(r#"{"networkName":"ox-thread-test"}"#);
+    cmd.assert().success();
+    m.assert();
+}

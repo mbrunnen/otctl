@@ -1849,22 +1849,18 @@ components:
           type: string
           description: Network key, 16 bytes long, formatted as a hexadecimal string
           example: 08277229F21FB7342D705D3CEFDC042A
-          default: random
         networkName:
           type: string
           description: Network name, 16 bytes long
           example: OpenThread-e445
-          default: OpenThread-<PanId>
         extPanId:
           type: string
           description: Extended PAN ID, 8 bytes long, formatted as a hexadecimal string
           example: 996D3BEE320097A3
-          default: random
         meshLocalPrefix:
           type: string
           description: Mesh local IPv6 prefix
           example: fd33:d3b9:89e3:72e4::/64
-          default: random
         panId:
           type: integer
           description: IEEE 802.15.4 PAN ID of the Thread network
@@ -1879,7 +1875,6 @@ components:
           type: string
           description: The pre-shared commissioner key
           example: FD943ECA225A28979B991EFAC1218A72
-          default: random
         securityPolicy:
           $ref: "#/components/schemas/SecurityPolicy"
         channelMask:
@@ -1887,7 +1882,6 @@ components:
           description: Channel mask
           format: uint32
           example: 134215680
-          default: 134215680
 
     PendingDataset:
       type: object

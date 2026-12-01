@@ -23,6 +23,7 @@
 13. Removed `pattern:` constraints from schemas and parameters (9 occurrences) to avoid requiring the `regress` crate dependency.
 14. Removed invalid default values (`default: random` on integer fields, `default: not set` on integer field).
 15. Removed the `default:` values from `JoinerData.joinerId` (`"*"`) and `JoinerData.timeout` (`60`). Progenitor materialises schema defaults into every serialised body, so `joinerId: "*"` was sent alongside `eui64`/`discerner` even though the spec declares the three mutually exclusive. Without the defaults the fields generate as `Option` and are omitted when unset; the CLI supplies the `"*"` wildcard explicitly instead.
+16. Removed the `default:` values from the `ActiveDataset` properties (`networkKey`, `networkName`, `extPanId`, `meshLocalPrefix`, `pskc`, `channelMask`). Progenitor sent them in every `PUT /node/dataset/active` body, for example `networkKey: "random"`, and otbr-agent rejected the body with 400. The OTBR itself fills the keys that are not set.
 
 ## Re-sync procedure
 
