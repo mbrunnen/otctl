@@ -8,7 +8,7 @@ pub struct ApiError {
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("transport error: {0}")]
+    #[error("transport error: {}", error_chain(.0))]
     Http(reqwest::Error),
     #[error("API error ({status}): {}", .errors.first().map(|e| e.title.clone()).unwrap_or_default())]
     Api { status: u16, errors: Vec<ApiError> },
@@ -23,6 +23,17 @@ pub enum Error {
 }
 
 pub type Result<T> = std::result::Result<T, Error>;
+
+fn error_chain(e: &dyn std::error::Error) -> String {
+    let mut text = e.to_string();
+    let mut source = e.source();
+    while let Some(cause) = source {
+        text.push_str(": ");
+        text.push_str(&cause.to_string());
+        source = cause.source();
+    }
+    text
+}
 
 #[derive(Deserialize)]
 struct ErrorEnvelope {
