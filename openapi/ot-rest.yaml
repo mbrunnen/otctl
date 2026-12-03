@@ -1348,7 +1348,7 @@ components:
                       - mode               # TLV 2: Mode
                       - childTimeout       # TLV 3: Timeout
                       - connectivity       # TLV 4: Connectivity
-                      - route64            # TLV 5: Route64
+                      - route              # TLV 5: Route64
                       - leaderData         # TLV 6: Leader Data
                       - networkData        # TLV 7: Network Data
                       - ipv6Addresses      # TLV 8: IPv6 Address List

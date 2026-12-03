@@ -58,3 +58,31 @@ fn submit_honours_wait_timeout() {
     );
     cmd.assert().failure().code(4);
 }
+
+#[test]
+fn submit_sends_route_diagnostic_type() {
+    let server = MockServer::start();
+    let m = server.mock(|when, then| {
+        when.method(POST)
+            .path("/api/actions")
+            .json_body_partial(r#"{"data":[{"attributes":{"types":["route"]}}]}"#);
+        then.status(200)
+            .header("content-type", "application/vnd.api+json")
+            .body(r#"{"data":[{"id":"d1","type":"getNetworkDiagnosticTask"}]}"#);
+    });
+    let mut cmd = Command::cargo_bin("otctl").unwrap();
+    cmd.args([
+        "--base-url",
+        &server.base_url(),
+        "actions",
+        "submit",
+        "--no-wait",
+        "--file",
+        "-",
+    ])
+    .write_stdin(
+        r#"{"data":[{"type":"getNetworkDiagnosticTask","attributes":{"destination":"22d183afd123b14d","types":["route"],"timeout":30}}]}"#,
+    );
+    cmd.assert().success();
+    m.assert();
+}
