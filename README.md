@@ -1,6 +1,6 @@
 # otctl
 
-Command-line interface for the [OpenThread Border Router (OTBR) REST API](https://openthread.io/reference/border-router/rest-api) v0.3.0.
+Command-line interface for the [OpenThread Border Router (OTBR) REST API](https://openthread.io/reference/border-router/rest-api) v0.6.0.
 
 ## Installing
 
@@ -122,7 +122,7 @@ otctl commissioner state
 otctl commissioner state --set enable
 otctl commissioner joiner-list
 otctl commissioner joiner-add --pskd J01NME
-otctl commissioner joiner-remove <eui64-or-discerner>
+otctl commissioner joiner-remove <eui-or-discerner>
 otctl commissioner enroll --pskd J01NME --eui fedcba9876543210
 ```
 
@@ -133,11 +133,11 @@ The flag form covers the common cases:
 otctl commissioner joiner-add --pskd J01NME
 # ok: true
 
-otctl commissioner joiner-add --pskd J01NME --eui64 0123456789abcdef --timeout 120
+otctl commissioner joiner-add --pskd J01NME --eui 0123456789abcdef --timeout 120
 otctl commissioner joiner-add --pskd J01NME --discerner 0xabc/12
 ```
 
-`--pskd` is required. `--joiner-id`, `--eui64` and `--discerner` are mutually
+`--pskd` is required. `--joiner-id`, `--eui` and `--discerner` are mutually
 exclusive; without one of them the wildcard joiner id `*` is sent, which admits
 any joiner presenting the PSKd. `--timeout` is the joiner expiration in seconds.
 
@@ -174,8 +174,7 @@ otctl commissioner enroll --pskd J01NME --discerner 0xabc/12 --no-wait
 ```
 
 `--pskd` is required; `--joiner-id`, `--eui` and `--discerner` are mutually
-exclusive and default to the wildcard `*`. Note the task attribute is `eui`,
-not the `eui64` of the joiner endpoint. `--timeout` (default 900 s) is how long
+exclusive and default to the wildcard `*`. `--timeout` (default 900 s) is how long
 the router waits for the joiner; the command waits that long plus a grace
 period, or returns the action id right away with `--no-wait`. Track a detached
 run with `otctl actions get <id>`.

@@ -199,7 +199,7 @@ pub async fn run(cli: Cli) -> Result<String> {
                 file,
                 pskd,
                 joiner_id,
-                eui64,
+                eui,
                 discerner,
                 timeout,
             } => {
@@ -209,7 +209,7 @@ pub async fn run(cli: Cli) -> Result<String> {
                         pskd.as_deref()
                             .expect("clap requires --pskd without --file"),
                         joiner_id.as_deref(),
-                        eui64.as_deref(),
+                        eui.as_deref(),
                         discerner.as_deref(),
                         timeout,
                     ),

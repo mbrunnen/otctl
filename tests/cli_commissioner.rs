@@ -108,13 +108,13 @@ fn joiner_add_pskd_only_defaults_to_wildcard() {
 }
 
 #[test]
-fn joiner_add_eui64_with_timeout_posts_body() {
+fn joiner_add_eui_with_timeout_posts_body() {
     let server = MockServer::start();
     let m = server.mock(|when, then| {
         when.method(POST)
             .path("/node/commissioner/joiner")
             .json_body(
-                serde_json::json!({"pskd":"J01NME","eui64":"0123456789abcdef","timeout":120}),
+                serde_json::json!({"pskd":"J01NME","eui":"0123456789abcdef","timeout":120}),
             );
         then.status(200);
     });
@@ -126,7 +126,7 @@ fn joiner_add_eui64_with_timeout_posts_body() {
         "joiner-add",
         "--pskd",
         "J01NME",
-        "--eui64",
+        "--eui",
         "0123456789abcdef",
         "--timeout",
         "120",
@@ -181,14 +181,14 @@ fn joiner_add_file_conflicts_with_pskd() {
 }
 
 #[test]
-fn joiner_add_eui64_conflicts_with_discerner() {
+fn joiner_add_eui_conflicts_with_discerner() {
     let mut cmd = Command::cargo_bin("otctl").unwrap();
     cmd.args([
         "commissioner",
         "joiner-add",
         "--pskd",
         "J01NME",
-        "--eui64",
+        "--eui",
         "0123456789abcdef",
         "--discerner",
         "0xabc/12",
@@ -203,7 +203,7 @@ fn joiner_add_409_exits_3() {
         when.method(POST).path("/node/commissioner/joiner");
         then.status(409)
             .header("content-type", "application/json")
-            .body(r#"{"errors":[{"title":"Commissioner not active"}]}"#);
+            .body(r#"{"title":"Commissioner not active","status":409}"#);
     });
     let mut cmd = Command::cargo_bin("otctl").unwrap();
     cmd.args([
@@ -214,7 +214,10 @@ fn joiner_add_409_exits_3() {
         "--pskd",
         "J01NME",
     ]);
-    cmd.assert().failure().code(3);
+    cmd.assert()
+        .failure()
+        .code(3)
+        .stderr(predicates::str::contains("Commissioner not active"));
     m.assert();
 }
 

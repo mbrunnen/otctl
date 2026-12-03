@@ -7,7 +7,7 @@ description: Use when working with an OpenThread Border Router (OTBR) — Thread
 
 ## Overview
 
-`otctl` is a Rust CLI wrapping the [OTBR REST API](https://openthread.io/reference/border-router/rest-api) v0.3.0. It is installed on PATH (`otctl`, built from this repo) and is the preferred way to query or drive a live OpenThread Border Router — use it directly via Bash instead of raw `curl` or building an MCP server for this.
+`otctl` is a Rust CLI wrapping the [OTBR REST API](https://openthread.io/reference/border-router/rest-api) v0.6.0. It is installed on PATH (`otctl`, built from this repo) and is the preferred way to query or drive a live OpenThread Border Router — use it directly via Bash instead of raw `curl` or building an MCP server for this.
 
 ## When to use
 
